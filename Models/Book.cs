@@ -5,13 +5,13 @@ public class Book
     /// <summary>
     /// The title of the book in the owned language
     /// </summary>
-    public string Title { get; set; }
+    public required string Title { get; set; }
 
     /// <summary>
     /// The name of the author.
     /// </summary>
     // TODO: potential separate table in future
-    public string Author { get; set; }
+    public required string Author { get; set; }
     
     /// <summary>
     /// Is used to identify each book even if multiple copies are present
@@ -22,7 +22,7 @@ public class Book
     /// The unique string to identify each version of a book.
     /// </summary>
     // TODO: research potential types and versions
-    public string Isbn { get; set; }
+    public required string Isbn { get; set; }
     
     /// <summary>
     /// The timestamp when this instance was created. <br/>
@@ -37,4 +37,9 @@ public class Book
     /// The maximum of the value is 5.
     /// </summary>
     public double Rating { get; set; }
+    
+    /// <summary>
+    /// The current status of the book. 
+    /// </summary>
+    public ReadingStatus ReadingStatus { get; set; }
 }
