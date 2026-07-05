@@ -1,7 +1,7 @@
 ﻿using la_library.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace la_library.Data;
+namespace la_library.DB;
 
 public class AppDbContext : DbContext
 {
@@ -16,7 +16,7 @@ public class AppDbContext : DbContext
         
         modelBuilder.Entity<Book>()
             .Property(book => book.Id)
-            .HasDefaultValue(Guid.NewGuid());
+            .ValueGeneratedOnAdd();
         
         modelBuilder.Entity<Book>()
             .Property(book => book.CreatedDateUtc)
