@@ -1,0 +1,40 @@
+@page "/shelf"
+@using la_library.Models
+@using la_library.Services
+
+<PageTitle>Bookshelf</PageTitle>
+
+<h1>Bookshelf</h1>
+
+@if (_books.Any())
+{
+    <div class="d-flex flex-column">
+        @foreach (Book book in _books)
+        {
+            <p>@book.Title</p>
+        }
+    </div>
+}
+else
+{
+    <p>Your bookshelf is empty. </p>
+    <p>Start filling it by adding your first book below. </p>
+}
+
+<button href="/" class="btn btn-primary">
+    Add a book
+</button>
+
+@code {
+    private IEnumerable<Book> _books;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+
+        _books = await BookManager.GetBooksAsync();
+    }
+    
+    [Inject]
+    private BooksManager BookManager {get; set;}
+}
